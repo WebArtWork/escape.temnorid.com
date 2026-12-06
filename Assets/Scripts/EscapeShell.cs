@@ -1,4 +1,5 @@
 using ITKamianets.Engine.Shell;
+using Temnorid.Shell;
 using UnityEngine;
 
 namespace Temnorid.Escape
@@ -19,7 +20,7 @@ namespace Temnorid.Escape
 		[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
 		static void Configure()
 		{
-			ShellConfig.Current = new ShellConfig
+			ShellConfig.Current = TemnoridShell.Configure(new ShellConfig
 			{
 				Title = "Temnorid Escape",
 				Tagline = "Escape from the watchtower prison",
@@ -36,7 +37,7 @@ namespace Temnorid.Escape
 					new ShellPlace(PlaceInventory, Loc.T("inventory"), "І"),
 					new ShellPlace(PlaceJournal, Loc.T("journal"), "Щ"),
 				},
-			};
+			});
 		}
 	}
 }
